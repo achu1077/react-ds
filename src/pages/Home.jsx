@@ -8,10 +8,7 @@ import shuffleIcon from "../assets/shuffle.svg";
 import titlecard from "../assets/titlecard.png"
 import Im from "../assets/1280px-IMDB_Logo_2016.svg.webp"
 
-
 import MovieCard from "../component/MovieCard";
-
-
 
 import'./home.css';
 
@@ -19,14 +16,24 @@ function Home() {
   return (
     <div className="netfilx">
     <div className="sidebar">
-    <img src={searchIcon} alt="searchIcon" />
-    <img src={homeimage} alt="homeimage" />
-    <img src={filmIcon} alt="filmIcon" />
-    <img src={trendIcon} alt="trendIcon" />
-    <img src={plusIcon} alt="plusIcon" />
-    <img src={shuffleIcon} alt="shuffleIcon" />
-
-    {/* <img src={Im} alt="" /> */}
+      
+    <button> <img src={searchIcon} alt="searchIcon" /> 
+    </button>
+   
+    <button className="active"><img src={homeimage} alt="homeimage" />
+    </button>
+    
+    <button><img src={filmIcon} alt="filmIcon" />
+    </button>
+    
+    <button><img src={trendIcon} alt="trendIcon" />
+    </button>
+    
+    <button><img src={plusIcon} alt="plusIcon" />
+    </button>
+    
+    <button><img src={shuffleIcon} alt="shuffleIcon" />
+    </button>
     
 
     </div>

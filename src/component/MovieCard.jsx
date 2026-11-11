@@ -22,7 +22,7 @@ function MovieCard() {
   return (
     <div>
         <div className="movies">
-      <h1> New this week</h1>
+      <h1 className='dp'> New this week</h1>
       <div className="list">
         <img src={bad} alt="" />
         <img src={game} alt=""/>
@@ -42,7 +42,7 @@ function MovieCard() {
         </div>
       </div>
        <div className="now">
-      <h1>Trending Now</h1>
+      <h1 className='dp'>Trending Now</h1>
       <div className="list">
         <img src={derdevil} alt="" />
         <img src={wednesday} alt="" />
@@ -53,10 +53,6 @@ function MovieCard() {
         <img src={mon} alt="" />
         <img src={madn} alt="" />
         <img src={car} alt="" />
-
-        <button>
-          
-        </button>
         
          </div>
       </div>
