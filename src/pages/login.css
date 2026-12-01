@@ -58,3 +58,34 @@
 .loginname button:active{
     background-color: rgb(130, 2, 2);
 }
+
+.loginname button:disabled{
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.auth-error{
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 5px;
+    background-color: rgba(229, 9, 20, 0.2);
+    border: 1px solid #e50914;
+    color: #ffb3b3;
+    font-size: 14px;
+}
+
+.auth-switch{
+    margin: 6px 0 0;
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+.auth-switch a{
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover{
+    text-decoration: underline;
+}

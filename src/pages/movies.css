@@ -1,3 +1,21 @@
+.movies-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #000000;
+}
+
+.movies-layout .banner {
+  flex: 1;
+  min-width: 0;
+  margin-left: 72px;
+}
+
+@media (max-width: 640px) {
+  .movies-layout .banner {
+    margin-left: 56px;
+  }
+}
+
 .movie-content {
   position: relative;
   z-index: 2;
@@ -14,6 +32,11 @@
   width: 100%;
   height: 750px;
   object-fit: cover;
+}
+
+.my-video-frame {
+  border: none;
+  display: block;
 }
 .movie-buttons {
   display: flex;
@@ -46,6 +69,53 @@
 .icon-btn:hover {
   background: #606306;
   color: black;
+}
+
+.icon-btn.is-saved,
+.icon-btn.is-liked {
+  border-color: #e50914;
+  background-color: rgba(229, 9, 20, 0.25);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.shuffle-again-btn {
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.shuffle-again-btn:hover {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+.shuffled-badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background-color: #e50914;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.movie-player-title {
+  margin: 0 0 6px;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
 }
 
 
@@ -126,7 +196,7 @@
   font-size: 14px;
 }
 
-p{
+.movies-layout p{
   color: white;
   margin-left: 70px;
   
@@ -145,7 +215,7 @@ p{
 .side2 h2{
     font-size: 16px;
 }
-h1{
+.movies-layout h1{
   font-size: 25px;
   
 }

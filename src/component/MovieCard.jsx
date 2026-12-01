@@ -1,64 +1,111 @@
-import React from 'react'
-import bad from "../assets/breaking bad.jpg";
-import game from "../assets/game of thrones.jpg";
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import dark from "../assets/dark.jpg";
-import alice from "../assets/alice in borderland.jpg";
-import squid from "../assets/squid game.jpg";
-import stranger from "../assets/stranger things.jpg";
-import vikings from "../assets/vikings.jpg";
-import derdevil from "../assets/derdevil.jpg";
-import wednesday from "../assets/wednesday.jpg";
-import you from "../assets/you.jpg";
-import blind from "../assets/blind.jpg";
-import the from "../assets/the witcher.jpg"
-import sand from "../assets/sand man.jpg";
-import mon from "../assets/monster.jpg"
-import madn from "../assets/The_Madness_(TV_series)_poster.jpg";
-import car from "../assets/carry-on.jpg"
+import "./MovieCard.css";
 
-import './MovieCard.css';
+function MovieRowItem({ item }) {
+  const navigate = useNavigate();
+  const [failedSrc, setFailedSrc] = useState(null);
 
-function MovieCard() {
+  const validCover = item?.cover && item.cover !== "nil" ? item.cover : null;
+  const primarySrc = item?.poster || validCover || dark;
+  const imgSrc = failedSrc === primarySrc ? dark : primarySrc;
+  const title = item?.name || item?.title || "Untitled";
+  const rating = item?.rating || item?.imdb;
+  const year = item?.releaseYear || item?.year;
+
   return (
-    <div>
-        <div className="movies">
-      <h1 className='dp'> New this week</h1>
-      <div className="list">
-        <img src={bad} alt="" />
-        <img src={game} alt=""/>
-        <img src={dark} alt="" />
-        <img src={alice} alt="" />
-        <img src={squid} alt="" />
-        <img src={stranger} alt="" />
-        <img src={vikings} alt="" />
-        <img src={bad} alt="" />
-        <img src={game} alt=""/>
-        <img src={dark} alt="" />
-        <img src={alice} alt="" />
-        <img src={squid} alt="" />
-        <img src={stranger} alt="" />
-        <img src={vikings} alt="" />
-        
-        </div>
+    <button
+      type="button"
+      className="carousel-card"
+      onClick={() => navigate("/watch", { state: { movie: item } })}
+    >
+      <img
+        src={imgSrc}
+        alt={title}
+        loading="lazy"
+        onError={() => {
+          if (primarySrc !== dark) {
+            setFailedSrc(primarySrc);
+          }
+        }}
+      />
+      <div className="carousel-card-info">
+        <span className="carousel-card-title">{title}</span>
+        {(rating || year) && (
+          <span className="carousel-card-meta">
+            {rating ? `★ ${rating}` : ""}
+            {rating && year ? " • " : ""}
+            {year || ""}
+          </span>
+        )}
       </div>
-       <div className="now">
-      <h1 className='dp'>Trending Now</h1>
-      <div className="list">
-        <img src={derdevil} alt="" />
-        <img src={wednesday} alt="" />
-        <img src={you} alt="" />
-        <img src={blind} alt="" />
-        <img src={the} alt="" />
-        <img src={sand} alt="" />
-        <img src={mon} alt="" />
-        <img src={madn} alt="" />
-        <img src={car} alt="" />
-        
-         </div>
-      </div>
-      </div>
-
-  )
+    </button>
+  );
 }
 
-export default MovieCard
+function MovieCard({
+  movies = [],
+  title = "New this week",
+  isLoading = false,
+  errorMessage = "",
+}) {
+  const rowRef = useRef(null);
+
+  const scrollRow = (direction) => {
+    const container = rowRef.current;
+    if (!container) return;
+    const distance = Math.max(container.clientWidth * 0.75, 280);
+    container.scrollBy({
+      left: direction === "left" ? -distance : distance,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <div className="movies">
+      <div className="movies-row-header">
+        <h2 className="dp">{title}</h2>
+        {movies.length > 0 && (
+          <div className="carousel-controls">
+            <button
+              type="button"
+              className="carousel-arrow-btn"
+              onClick={() => scrollRow("left")}
+              aria-label={`Scroll ${title} left`}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="carousel-arrow-btn"
+              onClick={() => scrollRow("right")}
+              aria-label={`Scroll ${title} right`}
+            >
+              ›
+            </button>
+          </div>
+        )}
+      </div>
+
+      {isLoading ? (
+        <p className="movies-row-status">Loading movies from database...</p>
+      ) : errorMessage ? (
+        <p className="movies-row-status movies-row-error">{errorMessage}</p>
+      ) : movies.length === 0 ? (
+        <p className="movies-row-status">No movies available in database.</p>
+      ) : (
+        <div className="list" ref={rowRef}>
+          {movies.map((item, index) => (
+            <MovieRowItem
+              key={item._id || item.id || `${item.name || "movie"}-${index}`}
+              item={item}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default MovieCard;
